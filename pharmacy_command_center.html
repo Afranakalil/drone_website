@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacy Command Center - MediDrone Hub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmedidrone5196back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-surface rounded-2xl shadow-medical-lg max-w-md w-full p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-text-primary mb-2">Pharmacy Portal Login</h2>
+                    <p class="text-text-secondary">Secure access for pharmacy professionals</p>
+                </div>
+
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-primary mb-2">Pharmacy License ID</label>
+                        <input type="text" id="pharmacyId" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-medical" placeholder="Enter License Number" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-text-primary mb-2">Secure Access Key</label>
+                        <input type="password" id="accessKey" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-medical" placeholder="Enter Access Key" required />
+                    </div>
+
+                    <!-- Authentication Options -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" class="flex items-center justify-center px-4 py-3 bg-accent-100 text-accent rounded-lg hover:bg-accent-200 transition-medical">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m0 0a2 2 0 012 2 2 2 0 00-2-2m-2-2v10m0 0v-2m0 2v2m-6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v-2m0 2v2"/>
+                            </svg>
+                            Digital Certificate
+                        </button>
+                        <button type="button" class="flex items-center justify-center px-4 py-3 bg-accent-100 text-accent rounded-lg hover:bg-accent-200 transition-medical">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                            SMS Verification
+                        </button>
+                    </div>
+
+                    <button type="submit" class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-accent-700 transition-medical">
+                        Access Pharmacy Center
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center space-y-2">
+                    <a href="javascript:void(0)" class="text-sm text-accent hover:underline block">Reset Access Key</a>
+                    <a href="javascript:void(0)" class="text-sm text-accent hover:underline block">Register New Pharmacy</a>
+                    <a href="javascript:void(0)" class="text-sm text-error hover:underline">Emergency Access</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-medical border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-text-primary">MediDrone Hub</h1>
+                        <p class="text-xs text-text-secondary">Pharmacy Command Center</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="portal_gateway.html" class="text-text-secondary hover:text-text-primary transition-medical">Portal Gateway</a>
+                    <a href="doctor_dashboard.html" class="text-text-secondary hover:text-text-primary transition-medical">Doctor Portal</a>
+                    <a href="patient_interface.html" class="text-text-secondary hover:text-text-primary transition-medical">Patient Portal</a>
+                    <a href="pharmacy_command_center.html" class="text-accent font-semibold">Pharmacy Portal</a>
+                    <a href="drone_operations_hub.html" class="text-text-secondary hover:text-text-primary transition-medical">Drone Operations</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button id="loginBtn" class="bg-accent text-white px-4 py-2 rounded-lg font-semibold hover:bg-accent-700 transition-medical">
+                        Pharmacy Login
+                    </button>
+                    <button class="bg-error text-white px-4 py-2 rounded-lg font-semibold hover:bg-error-700 transition-medical">
+                        Emergency Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Access Denied Message -->
+        <div class="text-center py-20" id="accessDenied">
+            <div class="max-w-md mx-auto">
+                <div class="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-text-primary mb-4">Access Restricted</h2>
+                <p class="text-text-secondary mb-6">Pharmacy authentication required to access prescription management, inventory control, and drone coordination systems.</p>
+                <button onclick="showLogin()" class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-700 transition-medical">
+                    Authenticate Access
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="dashboardContent" style="display: none;">
+            <!-- Dashboard Header -->
+            <div class="flex justify-between items-start mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">Pharmacy Command Center</h2>
+                    <p class="text-text-secondary">Order fulfillment and drone coordination management</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-accent-50 rounded-xl p-4" id="pharmacyProfile" style="display: none;">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-text-primary" id="pharmacyName">Apollo Pharmacy</h3>
+                                <p class="text-sm text-text-secondary">Anna Nagar Branch</p>
+                                <div class="flex items-center space-x-1 mt-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <span class="text-xs text-success">Operational</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="logoutBtn" class="w-full mt-3 bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm hover:bg-gray-200 transition-medical">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-surface rounded-xl p-6 shadow-medical">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm">Pending Orders</p>
+                            <p class="text-3xl font-bold text-accent">18</p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-warning rounded-full animate-pulse"></div>
+                        <span class="text-xs text-warning">3 urgent orders</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-xl p-6 shadow-medical">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm">Drone Dispatches</p>
+                            <p class="text-3xl font-bold text-primary">47</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                        <span class="text-xs text-primary">Today's deliveries</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-xl p-6 shadow-medical">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm">Inventory Items</p>
+                            <p class="text-3xl font-bold text-success">2,847</p>
+                        </div>
+                        <div class="w-12 h-12 bg-success-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-xs text-success">87% in stock</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-xl p-6 shadow-medical">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-text-secondary text-sm">Low Stock Alerts</p>
+                            <p class="text-3xl font-bold text-error">12</p>
+                        </div>
+                        <div class="w-12 h-12 bg-error-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-error rounded-full animate-pulse"></div>
+                        <span class="text-xs text-error">Needs restocking</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Order Management -->
+                <div class="lg:col-span-2">
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-text-primary">Order Fulfillment Queue</h3>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-text-secondary">Auto-refresh</span>
+                                <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Emergency Order -->
+                            <div class="border-2 border-error-200 bg-error-50 rounded-lg p-4 hover:shadow-medical transition-medical">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <p class="font-semibold text-error">Emergency Order #E2025-089</p>
+                                        <p class="text-sm text-text-secondary">Patient: Arjun Menon | Dr. Priya Sharma</p>
+                                    </div>
+                                    <span class="bg-error-100 text-error px-3 py-1 rounded-full text-sm font-semibold">CRITICAL</span>
+                                </div>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Medication:</span>
+                                        <span class="font-semibold">Emergency Insulin Pen x1</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Priority:</span>
+                                        <span class="text-error font-semibold">URGENT - Life threatening</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Delivery Address:</span>
+                                        <span>42, Anna Nagar, Chennai - 600040</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Distance:</span>
+                                        <span>2.1 km from pharmacy</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex space-x-2">
+                                    <button class="flex-1 bg-error text-white px-4 py-2 rounded-lg font-semibold hover:bg-error-700 transition-medical">
+                                        🚨 DISPATCH NOW
+                                    </button>
+                                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-medical">
+                                        📞 Contact Patient
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Regular Orders -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-medical transition-medical">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <p class="font-semibold text-text-primary">Order #2025-157</p>
+                                        <p class="text-sm text-text-secondary">Patient: Lakshmi Patel | Dr. Priya Sharma</p>
+                                    </div>
+                                    <span class="bg-warning-100 text-warning px-3 py-1 rounded-full text-sm font-semibold">PREPARING</span>
+                                </div>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Medication:</span>
+                                        <span class="font-semibold">Amlodipine 5mg x30</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Dosage Instructions:</span>
+                                        <span>Once daily in morning</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Delivery Address:</span>
+                                        <span>78, Velachery, Chennai - 600042</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Estimated Time:</span>
+                                        <span class="text-primary font-semibold">15 minutes</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex space-x-2">
+                                    <button class="flex-1 bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-700 transition-medical">
+                                        ✈️ Schedule Drone
+                                    </button>
+                                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-medical">
+                                        📋 View Details
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-medical transition-medical">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <p class="font-semibold text-text-primary">Order #2025-158</p>
+                                        <p class="text-sm text-text-secondary">Patient: Ramesh Kumar | Dr. Priya Sharma</p>
+                                    </div>
+                                    <span class="bg-success-100 text-success px-3 py-1 rounded-full text-sm font-semibold">READY</span>
+                                </div>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Medication:</span>
+                                        <span class="font-semibold">Metformin 500mg x30</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Dosage Instructions:</span>
+                                        <span>Twice daily after meals</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Delivery Address:</span>
+                                        <span>15, T. Nagar, Chennai - 600017</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-text-secondary">Status:</span>
+                                        <span class="text-success font-semibold">Packaged & verified</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex space-x-2">
+                                    <button class="flex-1 bg-success text-white px-4 py-2 rounded-lg font-semibold hover:bg-success-700 transition-medical">
+                                        🚀 DISPATCH DRONE
+                                    </button>
+                                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-medical">
+                                        📦 Package Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 text-center">
+                            <button class="text-accent hover:underline font-semibold">View All Orders (47)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel -->
+                <div class="space-y-6">
+                    <!-- Drone Fleet Status -->
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Available Drones</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-success-50 rounded-lg border border-success-200">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-success text-sm">Drone-MD-023</p>
+                                        <p class="text-xs text-text-secondary">Battery: 95% | Range: 15km</p>
+                                    </div>
+                                </div>
+                                <span class="bg-success text-white px-3 py-1 rounded-full text-xs font-semibold">READY</span>
+                            </div>
+
+                            <div class="flex justify-between items-center p-3 bg-primary-50 rounded-lg border border-primary-200">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-primary text-sm">Drone-MD-047</p>
+                                        <p class="text-xs text-text-secondary">Battery: 78% | Range: 12km</p>
+                                    </div>
+                                </div>
+                                <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">IN TRANSIT</span>
+                            </div>
+
+                            <div class="flex justify-between items-center p-3 bg-warning-50 rounded-lg border border-warning-200">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-warning-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-warning text-sm">Drone-MD-089</p>
+                                        <p class="text-xs text-text-secondary">Battery: 45% | Charging</p>
+                                    </div>
+                                </div>
+                                <span class="bg-warning text-white px-3 py-1 rounded-full text-xs font-semibold">CHARGING</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-gray-50 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-text-secondary">Network Coverage</span>
+                                <span class="text-sm font-semibold text-success">Excellent</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-success h-2 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Alerts -->
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Inventory Alerts</h3>
+                        <div class="space-y-3">
+                            <div class="bg-error-50 border border-error-200 rounded-lg p-3">
+                                <div class="flex items-start space-x-2">
+                                    <svg class="w-5 h-5 text-error mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-error text-sm">Critical Stock</p>
+                                        <p class="text-xs text-text-secondary">Insulin Pen - Only 2 units left</p>
+                                        <button class="text-error hover:underline text-xs mt-1">Reorder Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-warning-50 border border-warning-200 rounded-lg p-3">
+                                <div class="flex items-start space-x-2">
+                                    <svg class="w-5 h-5 text-warning mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-warning text-sm">Low Stock</p>
+                                        <p class="text-xs text-text-secondary">Metformin 500mg - 15 strips remaining</p>
+                                        <button class="text-warning hover:underline text-xs mt-1">Schedule Reorder</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-primary-50 border border-primary-200 rounded-lg p-3">
+                                <div class="flex items-start space-x-2">
+                                    <svg class="w-5 h-5 text-primary mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-primary text-sm">Expiry Alert</p>
+                                        <p class="text-xs text-text-secondary">Amlodipine 5mg - Expires in 30 days</p>
+                                        <button class="text-primary hover:underline text-xs mt-1">Review Stock</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <button class="w-full bg-accent text-white px-4 py-3 rounded-lg font-semibold hover:bg-accent-700 transition-medical text-left">
+                                📦 Process New Orders
+                            </button>
+                            <button class="w-full bg-primary text-white px-4 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-medical text-left">
+                                📊 Inventory Management
+                            </button>
+                            <button class="w-full bg-secondary text-white px-4 py-3 rounded-lg font-semibold hover:bg-secondary-700 transition-medical text-left">
+                                🚁 Drone Fleet Status
+                            </button>
+                            <button class="w-full bg-error text-white px-4 py-3 rounded-lg font-semibold hover:bg-error-700 transition-medical text-left">
+                                🚨 Emergency Orders
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication state
+        let isAuthenticated = false;
+
+        // Show login modal
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        // Hide login modal
+        function hideLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const pharmacyId = document.getElementById('pharmacyId').value;
+            const accessKey = document.getElementById('accessKey').value;
+
+            // Simulate authentication (in real app, this would be server-side)
+            if (pharmacyId && accessKey) {
+                isAuthenticated = true;
+                
+                // Update UI to show authenticated state
+                document.getElementById('pharmacyProfile').style.display = 'block';
+                document.getElementById('accessDenied').style.display = 'none';
+                document.getElementById('dashboardContent').style.display = 'block';
+                document.getElementById('loginBtn').textContent = 'Logout';
+                document.getElementById('loginBtn').classList.remove('bg-accent', 'hover:bg-accent-700');
+                document.getElementById('loginBtn').classList.add('bg-error', 'hover:bg-error-700');
+                
+                // Update pharmacy name if provided
+                if (pharmacyId !== 'PHARM001') {
+                    document.getElementById('pharmacyName').textContent = pharmacyId + ' Pharmacy';
+                }
+
+                hideLogin();
+                
+                // Show success message
+                showNotification('Authentication successful! Welcome to Pharmacy Command Center.', 'success');
+            } else {
+                showNotification('Invalid credentials. Please check your License ID and access key.', 'error');
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            logout();
+        });
+
+        // Main login/logout button
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            if (isAuthenticated) {
+                logout();
+            } else {
+                showLogin();
+            }
+        });
+
+        function logout() {
+            isAuthenticated = false;
+            
+            // Reset UI to unauthenticated state
+            document.getElementById('pharmacyProfile').style.display = 'none';
+            document.getElementById('accessDenied').style.display = 'block';
+            document.getElementById('dashboardContent').style.display = 'none';
+            document.getElementById('loginBtn').textContent = 'Pharmacy Login';
+            document.getElementById('loginBtn').classList.remove('bg-error', 'hover:bg-error-700');
+            document.getElementById('loginBtn').classList.add('bg-accent', 'hover:bg-accent-700');
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            
+            showNotification('Successfully logged out.', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-medical-lg max-w-sm ${
+                type === 'success' ? 'bg-success text-white' :
+                type === 'error' ? 'bg-error text-white' :
+                'bg-accent text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        ${type === 'success' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>' :
+                          type === 'error' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>' :
+                          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'}
+                    </svg>
+                    <span class="text-sm font-semibold">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLogin();
+            }
+        });
+
+        // Accessibility enhancements
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+            if (e.key === 'Escape' && !document.getElementById('loginModal').classList.contains('hidden')) {
+                hideLogin();
+            }
+        });
+
+        document.addEventListener('mousedown', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+
+        // Initialize page in non-authenticated state
+        window.addEventListener('load', function() {
+            logout(); // Ensure page starts in non-authenticated state
+        });
+
+        // Real-time updates for order status
+        function updateOrderStatus() {
+            if (!isAuthenticated) return;
+            
+            // Simulate real-time updates for order management
+            // This would be replaced with actual WebSocket or API calls
+            console.log('Updating order status...');
+        }
+
+        // Initialize real-time updates
+        setInterval(updateOrderStatus, 20000); // Update every 20 seconds
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

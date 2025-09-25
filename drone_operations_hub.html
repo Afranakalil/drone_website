@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drone Operations Hub - MediDrone Hub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmedidrone5196back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-surface rounded-2xl shadow-medical-lg max-w-md w-full p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-text-primary mb-2">Drone Operations Login</h2>
+                    <p class="text-text-secondary">Secure access for drone operators</p>
+                </div>
+
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-text-primary mb-2">Operator ID</label>
+                        <input 
+                            type="text" 
+                            id="operatorId" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-medical" 
+                            placeholder="Enter Operator ID"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-text-primary mb-2">Secure PIN</label>
+                        <input 
+                            type="password" 
+                            id="securePin" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-medical" 
+                            placeholder="Enter 6-digit PIN"
+                            maxlength="6"
+                            required
+                        />
+                    </div>
+
+                    <!-- Biometric Options -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" class="flex items-center justify-center px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-medical">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                            </svg>
+                            Biometric
+                        </button>
+                        <button type="button" class="flex items-center justify-center px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-medical">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                            Mobile Auth
+                        </button>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gray-600 text-white py-3 rounded-lg font-semibold hover:bg-gray-700 transition-medical"
+                    >
+                        Access Operations Hub
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <a href="javascript:void(0)" class="text-sm text-error hover:underline">Emergency Access Protocol</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-surface shadow-medical border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-text-primary">MediDrone Hub</h1>
+                        <p class="text-xs text-text-secondary">Drone Operations Center</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="portal_gateway.html" class="text-text-secondary hover:text-text-primary transition-medical">Portal Gateway</a>
+                    <a href="doctor_dashboard.html" class="text-text-secondary hover:text-text-primary transition-medical">Doctor Portal</a>
+                    <a href="patient_interface.html" class="text-text-secondary hover:text-text-primary transition-medical">Patient Portal</a>
+                    <a href="pharmacy_command_center.html" class="text-text-secondary hover:text-text-primary transition-medical">Pharmacy Portal</a>
+                    <a href="drone_operations_hub.html" class="text-gray-700 font-semibold">Drone Operations</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button id="loginBtn" class="bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-gray-700 transition-medical">
+                        Operator Login
+                    </button>
+                    <button class="bg-error text-white px-4 py-2 rounded-lg font-semibold hover:bg-error-700 transition-medical">
+                        Emergency Protocol
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-surface shadow-medical h-screen sticky top-0 overflow-y-auto">
+            <div class="p-6">
+                <!-- Operator Profile -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6" id="operatorProfile" style="display: none;">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-text-primary" id="operatorName">Rajesh Kumar</h3>
+                            <p class="text-sm text-text-secondary">Senior Drone Operator</p>
+                            <div class="flex items-center space-x-1 mt-1">
+                                <div class="w-2 h-2 bg-success rounded-full"></div>
+                                <span class="text-xs text-success">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="w-full mt-3 bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm hover:bg-gray-200 transition-medical">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Login Required Message -->
+                <div class="bg-warning-50 rounded-xl p-4 mb-6" id="loginRequired">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                        <span class="text-sm font-semibold text-warning">Authentication Required</span>
+                    </div>
+                    <p class="text-xs text-text-secondary mb-3">Please login to access drone operations</p>
+                    <button onclick="showLogin()" class="w-full bg-warning text-white px-3 py-1 rounded-lg text-sm font-semibold hover:bg-warning-600 transition-medical">
+                        Login Now
+                    </button>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-2" id="navigationMenu" style="display: none;">
+                    <a href="#dashboard" class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-gray-100 text-gray-700 font-semibold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                        </svg>
+                        <span>Operations Dashboard</span>
+                    </a>
+                    <a href="#fleet" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-gray-50 hover:text-text-primary transition-medical">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                        <span>Fleet Management</span>
+                    </a>
+                    <a href="#routes" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-gray-50 hover:text-text-primary transition-medical">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        <span>Route Optimization</span>
+                    </a>
+                    <a href="#weather" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-gray-50 hover:text-text-primary transition-medical">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                        <span>Weather Monitoring</span>
+                    </a>
+                    <a href="#maintenance" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-gray-50 hover:text-text-primary transition-medical">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Maintenance</span>
+                    </a>
+                    <a href="emergency_response.html" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-error hover:bg-error-50 transition-medical">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                        <span>Emergency Protocols</span>
+                    </a>
+                </nav>
+
+                <!-- System Status -->
+                <div class="mt-8 p-4 bg-success-50 rounded-xl">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-3 h-3 bg-success rounded-full animate-pulse"></div>
+                        <span class="text-sm font-semibold text-success">All Systems Operational</span>
+                    </div>
+                    <p class="text-xs text-text-secondary">Last Updated: 23/09/2025 16:04</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="flex-1 p-6" id="mainContent">
+            <!-- Access Denied Message -->
+            <div class="text-center py-20" id="accessDenied">
+                <div class="max-w-md mx-auto">
+                    <div class="w-20 h-20 bg-warning-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-text-primary mb-4">Access Restricted</h2>
+                    <p class="text-text-secondary mb-6">Operator authentication required to access drone operations dashboard and live tracking systems.</p>
+                    <button onclick="showLogin()" class="bg-gray-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-medical">
+                        Authenticate Access
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" style="display: none;">
+                <!-- Dashboard Header -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h2 class="text-3xl font-bold text-text-primary mb-2">Drone Operations Hub</h2>
+                            <p class="text-text-secondary">Real-time delivery coordination and route optimization</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-text-primary">16:04</div>
+                            <div class="text-sm text-text-secondary">23/09/2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-surface rounded-xl p-6 shadow-medical">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-text-secondary text-sm">Active Drones</p>
+                                <p class="text-3xl font-bold text-gray-700">89</p>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-2 flex items-center space-x-1">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-xs text-success">+3 from yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-xl p-6 shadow-medical">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-text-secondary text-sm">In Transit</p>
+                                <p class="text-3xl font-bold text-primary">47</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-2 flex items-center space-x-1">
+                            <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                            <span class="text-xs text-primary">Real-time tracking</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-xl p-6 shadow-medical">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-text-secondary text-sm">Completed Today</p>
+                                <p class="text-3xl font-bold text-success">2,847</p>
+                            </div>
+                            <div class="w-12 h-12 bg-success-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-2 flex items-center space-x-1">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-xs text-success">98.7% success rate</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-xl p-6 shadow-medical">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-text-secondary text-sm">Avg Flight Time</p>
+                                <p class="text-3xl font-bold text-accent">12 min</p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-2 flex items-center space-x-1">
+                            <div class="w-2 h-2 bg-accent rounded-full"></div>
+                            <span class="text-xs text-accent">Optimized routes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Live Map with Enhanced Pickup-to-Drop Visualization -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-surface rounded-xl shadow-medical p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-text-primary">Live Drone Tracking & Route Visualization</h3>
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-primary rounded-full"></div>
+                                        <span class="text-sm text-text-secondary">In Transit</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-success rounded-full"></div>
+                                        <span class="text-sm text-text-secondary">Delivered</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-warning rounded-full"></div>
+                                        <span class="text-sm text-text-secondary">Returning</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                        <span class="text-sm text-text-secondary">Pickup Point</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                        <span class="text-sm text-text-secondary">Drop Point</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Map Container with Route Visualization -->
+                            <div class="relative aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tamil Nadu Drone Operations Map" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/355952/pexels-photo-355952.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                
+                                <!-- Enhanced Route Lines (Pickup to Drop) -->
+                                <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                                    <!-- Route 1: Pharmacy to Patient -->
+                                    <path d="M 120 80 Q 200 60 280 120" stroke="#2563eb" stroke-width="3" stroke-dasharray="8,4" fill="none" opacity="0.8"/>
+                                    <path d="M 280 120 Q 320 140 360 180" stroke="#2563eb" stroke-width="3" stroke-dasharray="8,4" fill="none" opacity="0.8"/>
+                                    
+                                    <!-- Route 2: Hospital to Patient -->
+                                    <path d="M 80 200 Q 150 160 220 200" stroke="#10b981" stroke-width="3" stroke-dasharray="8,4" fill="none" opacity="0.8"/>
+                                    
+                                    <!-- Route 3: Pharmacy to Emergency Location -->
+                                    <path d="M 300 60 Q 250 100 200 140" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8,4" fill="none" opacity="0.8"/>
+                                    
+                                    <!-- Animated Route Progress -->
+                                    <circle r="4" fill="#2563eb" opacity="0.9">
+                                        <animateMotion dur="10s" repeatCount="indefinite" path="M 120 80 Q 200 60 280 120 Q 320 140 360 180"/>
+                                    </circle>
+                                </svg>
+
+                                <!-- Pickup Points (Pharmacies/Hospitals) -->
+                                <div class="absolute" style="top: 20%; left: 30%;">
+                                    <div class="relative">
+                                        <div class="w-6 h-6 bg-purple-500 rounded-full shadow-lg animate-pulse flex items-center justify-center">
+                                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                            </svg>
+                                        </div>
+                                        <div class="absolute -top-8 -left-12 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                                            Apollo Pharmacy
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="absolute" style="top: 50%; left: 20%;">
+                                    <div class="relative">
+                                        <div class="w-6 h-6 bg-purple-500 rounded-full shadow-lg animate-pulse flex items-center justify-center">
+                                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="absolute -top-8 -left-16 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                                            Government Hospital
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Drop Points (Patient Locations) -->
+                                <div class="absolute" style="top: 45%; right: 25%;">
+                                    <div class="relative">
+                                        <div class="w-6 h-6 bg-red-500 rounded-full shadow-lg flex items-center justify-center">
+                                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="absolute -top-8 -left-12 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                                            Patient Location
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="absolute" style="top: 60%; left: 55%;">
+                                    <div class="relative">
+                                        <div class="w-6 h-6 bg-red-500 rounded-full shadow-lg flex items-center justify-center">
+                                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="absolute -top-8 -left-16 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                                            Emergency Location
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Active Drones with Direction Indicators -->
+                                <div class="absolute top-1/4 left-1/3 w-4 h-4 bg-primary rounded-full animate-pulse shadow-lg"></div>
+                                <div class="absolute top-1/2 right-1/3 w-4 h-4 bg-success rounded-full shadow-lg"></div>
+                                <div class="absolute bottom-1/3 left-1/2 w-4 h-4 bg-warning rounded-full animate-pulse shadow-lg"></div>
+                                <div class="absolute top-1/3 right-1/4 w-4 h-4 bg-primary rounded-full animate-pulse shadow-lg"></div>
+
+                                <!-- Weather Alert -->
+                                <div class="absolute top-4 right-4 bg-warning-100 border border-warning-200 rounded-lg p-3">
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                        </svg>
+                                        <span class="text-sm font-semibold text-warning">Weather Alert</span>
+                                    </div>
+                                    <p class="text-xs text-text-secondary mt-1">Light rain in Chennai sector</p>
+                                </div>
+
+                                <!-- No-Fly Zone -->
+                                <div class="absolute bottom-4 left-4 bg-error-100 border border-error-200 rounded-lg p-3">
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L18.364 5.636M5.636 18.364l12.728-12.728"/>
+                                        </svg>
+                                        <span class="text-sm font-semibold text-error">No-Fly Zone</span>
+                                    </div>
+                                    <p class="text-xs text-text-secondary mt-1">Airport vicinity restricted</p>
+                                </div>
+
+                                <!-- Route Progress Indicator -->
+                                <div class="absolute top-4 left-4 bg-surface rounded-lg p-3 shadow-medical">
+                                    <h4 class="text-sm font-semibold text-text-primary mb-2">Active Routes</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center space-x-2 text-xs">
+                                            <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                            <span>Pharmacy → T.Nagar (75%)</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2 text-xs">
+                                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                                            <span>Hospital → Adyar (Completed)</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2 text-xs">
+                                            <div class="w-2 h-2 bg-warning rounded-full"></div>
+                                            <span>Emergency → Velachery (90%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Route Optimization Controls -->
+                            <div class="mt-6 flex justify-between items-center">
+                                <div class="flex items-center space-x-4">
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-700 transition-medical">
+                                        Optimize Routes
+                                    </button>
+                                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-medical">
+                                        Refresh Map
+                                    </button>
+                                    <button class="bg-purple-100 text-purple-700 px-4 py-2 rounded-lg font-semibold hover:bg-purple-200 transition-medical">
+                                        Toggle Routes
+                                    </button>
+                                </div>
+                                <div class="text-sm text-text-secondary">
+                                    Last updated: 16:04:15 | 47 active routes
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel -->
+                    <div class="space-y-6">
+                        <!-- Enhanced Active Deliveries with Pickup-to-Drop Details -->
+                        <div class="bg-surface rounded-xl shadow-medical p-6">
+                            <h3 class="text-lg font-bold text-text-primary mb-4">Active Deliveries</h3>
+                            <div class="space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <p class="font-semibold text-text-primary">Drone-MD-047</p>
+                                            <p class="text-sm text-text-secondary">Emergency Insulin Delivery</p>
+                                        </div>
+                                        <span class="bg-error-100 text-error px-2 py-1 rounded-full text-xs font-semibold">URGENT</span>
+                                    </div>
+                                    
+                                    <!-- Pickup to Drop Route Details -->
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">Apollo Pharmacy, Anna Nagar</span>
+                                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">T. Nagar, Chennai</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-text-secondary">Distance: 8.2 km</span>
+                                        <span class="text-sm font-semibold text-primary">ETA: 8 min</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                    <p class="text-xs text-success mt-1">75% Complete - Approaching destination</p>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <p class="font-semibold text-text-primary">Drone-MD-023</p>
+                                            <p class="text-sm text-text-secondary">Prescription Delivery</p>
+                                        </div>
+                                        <span class="bg-warning-100 text-warning px-2 py-1 rounded-full text-xs font-semibold">PRIORITY</span>
+                                    </div>
+                                    
+                                    <!-- Pickup to Drop Route Details -->
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">MedPlus, Adyar</span>
+                                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                        </svg>
+                                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">Velachery, Chennai</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-text-secondary">Distance: 12.5 km</span>
+                                        <span class="text-sm font-semibold text-primary">ETA: 15 min</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                    <p class="text-xs text-primary mt-1">45% Complete - En route</p>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <p class="font-semibold text-text-primary">Drone-MD-089</p>
+                                            <p class="text-sm text-text-secondary">Cardiac Medication</p>
+                                        </div>
+                                        <span class="bg-success-100 text-success px-2 py-1 rounded-full text-xs font-semibold">DELIVERED</span>
+                                    </div>
+                                    
+                                    <!-- Completed Route Details -->
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">Govt Hospital, Egmore</span>
+                                        <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/>
+                                        </svg>
+                                        <div class="w-3 h-3 bg-success rounded-full"></div>
+                                        <span class="text-xs text-text-secondary">Mylapore, Chennai</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm text-text-secondary">Distance: 6.8 km</span>
+                                        <span class="text-sm font-semibold text-success">Delivered: 15:47</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                    <p class="text-xs text-success mt-1">Delivery confirmed - Returning to base</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fleet Status -->
+                        <div class="bg-surface rounded-xl shadow-medical p-6">
+                            <h3 class="text-lg font-bold text-text-primary mb-4">Fleet Status</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-text-secondary">Available</span>
+                                    <span class="font-semibold text-success">42</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-text-secondary">In Transit</span>
+                                    <span class="font-semibold text-primary">47</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-text-secondary">Charging</span>
+                                    <span class="font-semibold text-warning">12</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-text-secondary">Maintenance</span>
+                                    <span class="font-semibold text-error">3</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-text-secondary">Fleet Efficiency</span>
+                                    <span class="text-sm font-semibold text-success">94.2%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-success h-2 rounded-full" style="width: 94.2%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weather Conditions -->
+                        <div class="bg-surface rounded-xl shadow-medical p-6">
+                            <h3 class="text-lg font-bold text-text-primary mb-4">Weather Conditions</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="w-8 h-8 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                        </svg>
+                                        <div>
+                                            <p class="font-semibold text-text-primary">Chennai</p>
+                                            <p class="text-sm text-text-secondary">Partly Cloudy</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-text-primary">28°C</p>
+                                        <p class="text-sm text-text-secondary">Wind: 12 km/h</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 text-center">
+                                    <div class="bg-gray-50 rounded-lg p-3">
+                                        <p class="text-sm text-text-secondary">Visibility</p>
+                                        <p class="font-semibold text-success">10 km</p>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-lg p-3">
+                                        <p class="text-sm text-text-secondary">Humidity</p>
+                                        <p class="font-semibold text-text-primary">65%</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-success-50 border border-success-200 rounded-lg p-3">
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        <span class="text-sm font-semibold text-success">Flight Conditions: Optimal</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics -->
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Delivery Performance Chart -->
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">Delivery Performance</h3>
+                        <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 400 200" aria-label="Delivery Performance Chart">
+                                <!-- Chart Background -->
+                                <rect width="400" height="200" fill="#f8fafc"/>
+                                
+                                <!-- Grid Lines -->
+                                <g stroke="#e2e8f0" stroke-width="1">
+                                    <line x1="50" y1="20" x2="50" y2="180"/>
+                                    <line x1="50" y1="180" x2="380" y2="180"/>
+                                    <line x1="50" y1="140" x2="380" y2="140"/>
+                                    <line x1="50" y1="100" x2="380" y2="100"/>
+                                    <line x1="50" y1="60" x2="380" y2="60"/>
+                                </g>
+                                
+                                <!-- Performance Line -->
+                                <polyline fill="none" stroke="#2563eb" stroke-width="3" points="50,160 100,140 150,120 200,100 250,80 300,70 350,60 380,50"/>
+                                
+                                <!-- Data Points -->
+                                <g fill="#2563eb">
+                                    <circle cx="50" cy="160" r="4"/>
+                                    <circle cx="100" cy="140" r="4"/>
+                                    <circle cx="150" cy="120" r="4"/>
+                                    <circle cx="200" cy="100" r="4"/>
+                                    <circle cx="250" cy="80" r="4"/>
+                                    <circle cx="300" cy="70" r="4"/>
+                                    <circle cx="350" cy="60" r="4"/>
+                                    <circle cx="380" cy="50" r="4"/>
+                                </g>
+                                
+                                <!-- Labels -->
+                                <g fill="#64748b" font-size="12" text-anchor="middle">
+                                    <text x="100" y="195">Mon</text>
+                                    <text x="150" y="195">Tue</text>
+                                    <text x="200" y="195">Wed</text>
+                                    <text x="250" y="195">Thu</text>
+                                    <text x="300" y="195">Fri</text>
+                                    <text x="350" y="195">Sat</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="mt-4 flex justify-between text-sm">
+                            <span class="text-text-secondary">Weekly Success Rate</span>
+                            <span class="font-semibold text-success">↗ +2.3%</span>
+                        </div>
+                    </div>
+
+                    <!-- System Health -->
+                    <div class="bg-surface rounded-xl shadow-medical p-6">
+                        <h3 class="text-lg font-bold text-text-primary mb-4">System Health</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-text-secondary">GPS Accuracy</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-20 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 98%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-success">98%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <span class="text-text-secondary">Communication Link</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-20 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-success">95%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <span class="text-text-secondary">Battery Health</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-20 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-warning h-2 rounded-full" style="width: 87%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-warning">87%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <span class="text-text-secondary">Collision Avoidance</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-20 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-success">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-success-50 border border-success-200 rounded-lg p-4">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="font-semibold text-success">All Systems Operational</span>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-1">No critical issues detected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                            </svg>
+                        </div>
+                        <span class="font-bold">MediDrone Hub</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Revolutionizing healthcare delivery through intelligent drone technology.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Access</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="doctor_dashboard.html" class="text-gray-300 hover:text-white transition-medical">Doctor Portal</a></li>
+                        <li><a href="patient_interface.html" class="text-gray-300 hover:text-white transition-medical">Patient Portal</a></li>
+                        <li><a href="pharmacy_command_center.html" class="text-gray-300 hover:text-white transition-medical">Pharmacy Portal</a></li>
+                        <li><a href="drone_operations_hub.html" class="text-gray-300 hover:text-white transition-medical">Drone Operations</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-medical">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-medical">Training Resources</a></li>
+                        <li><a href="javascript:void(0)" class="text-gray-300 hover:text-white transition-medical">API Documentation</a></li>
+                        <li><a href="emergency_response.html" class="text-gray-300 hover:text-white transition-medical">Emergency Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-sm text-gray-300">
+                        <p>24/7 Emergency: +91 1800-MEDI-DRONE</p>
+                        <p>Support: support@medidronehub.in</p>
+                        <p>Chennai, Tamil Nadu, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-300">
+                <p>© 2025 MediDrone Hub. All Rights Reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Authentication state
+        let isAuthenticated = false;
+
+        // Show login modal
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        // Hide login modal
+        function hideLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const operatorId = document.getElementById('operatorId').value;
+            const securePin = document.getElementById('securePin').value;
+
+            // Simulate authentication (in real app, this would be server-side)
+            if (operatorId && securePin.length === 6) {
+                isAuthenticated = true;
+                
+                // Update UI to show authenticated state
+                document.getElementById('operatorProfile').style.display = 'block';
+                document.getElementById('loginRequired').style.display = 'none';
+                document.getElementById('navigationMenu').style.display = 'block';
+                document.getElementById('accessDenied').style.display = 'none';
+                document.getElementById('dashboardContent').style.display = 'block';
+                document.getElementById('loginBtn').textContent = 'Logout';
+                document.getElementById('loginBtn').classList.remove('bg-gray-600', 'hover:bg-gray-700');
+                document.getElementById('loginBtn').classList.add('bg-error', 'hover:bg-error-700');
+                
+                // Update operator name if provided
+                if (operatorId !== 'OPERATOR001') {
+                    document.getElementById('operatorName').textContent = operatorId;
+                }
+
+                hideLogin();
+                
+                // Show success message
+                showNotification('Authentication successful! Welcome to Drone Operations Hub.', 'success');
+            } else {
+                showNotification('Invalid credentials. Please check your Operator ID and PIN.', 'error');
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            logout();
+        });
+
+        // Main login/logout button
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            if (isAuthenticated) {
+                logout();
+            } else {
+                showLogin();
+            }
+        });
+
+        function logout() {
+            isAuthenticated = false;
+            
+            // Reset UI to unauthenticated state
+            document.getElementById('operatorProfile').style.display = 'none';
+            document.getElementById('loginRequired').style.display = 'block';
+            document.getElementById('navigationMenu').style.display = 'none';
+            document.getElementById('accessDenied').style.display = 'block';
+            document.getElementById('dashboardContent').style.display = 'none';
+            document.getElementById('loginBtn').textContent = 'Operator Login';
+            document.getElementById('loginBtn').classList.remove('bg-error', 'hover:bg-error-700');
+            document.getElementById('loginBtn').classList.add('bg-gray-600', 'hover:bg-gray-700');
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            
+            showNotification('Successfully logged out.', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-medical-lg max-w-sm ${
+                type === 'success' ? 'bg-success text-white' :
+                type === 'error' ? 'bg-error text-white' :
+                'bg-primary text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        ${type === 'success' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>' :
+                          type === 'error' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>' :
+                          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'}
+                    </svg>
+                    <span class="text-sm font-semibold">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Real-time updates simulation (only when authenticated)
+        function updateMetrics() {
+            if (!isAuthenticated) return;
+            
+            const activeCount = document.querySelector('.text-3xl.font-bold.text-gray-700');
+            const inTransitCount = document.querySelector('.text-3xl.font-bold.text-primary');
+            const completedCount = document.querySelector('.text-3xl.font-bold.text-success');
+            
+            if (activeCount) {
+                const current = parseInt(activeCount.textContent);
+                activeCount.textContent = Math.max(85, current + Math.floor(Math.random() * 3) - 1);
+            }
+            
+            if (inTransitCount) {
+                const current = parseInt(inTransitCount.textContent);
+                inTransitCount.textContent = Math.max(40, current + Math.floor(Math.random() * 5) - 2);
+            }
+            
+            if (completedCount) {
+                const current = parseInt(completedCount.textContent.replace(',', ''));
+                completedCount.textContent = (current + Math.floor(Math.random() * 3)).toLocaleString();
+            }
+        }
+
+        // Update time display
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.querySelector('.text-2xl.font-bold.text-text-primary');
+            const dateElement = document.querySelector('.text-sm.text-text-secondary');
+            
+            if (timeElement) {
+                timeElement.textContent = now.toLocaleTimeString('en-IN', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: false 
+                });
+            }
+            
+            if (dateElement) {
+                dateElement.textContent = now.toLocaleDateString('en-GB');
+            }
+        }
+
+        // Update progress bars for active deliveries
+        function updateDeliveryProgress() {
+            if (!isAuthenticated) return;
+            
+            const progressBars = document.querySelectorAll('.bg-primary.h-2.rounded-full');
+            progressBars.forEach(bar => {
+                const currentWidth = parseInt(bar.style.width);
+                if (currentWidth < 95) {
+                    bar.style.width = Math.min(95, currentWidth + Math.floor(Math.random() * 5)) + '%';
+                }
+            });
+        }
+
+        // Initialize real-time updates
+        setInterval(updateMetrics, 15000); // Update every 15 seconds
+        setInterval(updateTime, 1000); // Update every second
+        setInterval(updateDeliveryProgress, 10000); // Update every 10 seconds
+
+        // Initialize on page load
+        updateTime();
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLogin();
+            }
+        });
+
+        // Accessibility enhancements
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+            if (e.key === 'Escape' && !document.getElementById('loginModal').classList.contains('hidden')) {
+                hideLogin();
+            }
+        });
+
+        document.addEventListener('mousedown', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+
+        // Emergency protocol activation
+        function activateEmergencyProtocol() {
+            alert('Emergency Protocol Activated - Redirecting to Emergency Response Center');
+            window.location.href = 'emergency_response.html';
+        }
+
+        // Route optimization function
+        function optimizeRoutes() {
+            if (!isAuthenticated) {
+                showNotification('Please login to access route optimization.', 'error');
+                return;
+            }
+            
+            const button = document.querySelector('button');
+            if (button && button.textContent.includes('Optimize Routes')) {
+                button.textContent = 'Optimizing...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = 'Routes Optimized';
+                    button.classList.add('bg-success');
+                    button.classList.remove('bg-primary');
+                    
+                    setTimeout(() => {
+                        button.textContent = 'Optimize Routes';
+                        button.disabled = false;
+                        button.classList.remove('bg-success');
+                        button.classList.add('bg-primary');
+                    }, 3000);
+                }, 2000);
+            }
+        }
+
+        // Add click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const optimizeButton = document.querySelector('button');
+            if (optimizeButton && optimizeButton.textContent.includes('Optimize Routes')) {
+                optimizeButton.addEventListener('click', optimizeRoutes);
+            }
+        });
+
+        // Initialize page in non-authenticated state
+        window.addEventListener('load', function() {
+            logout(); // Ensure page starts in non-authenticated state
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

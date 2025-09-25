@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Medical authority and doctor portal identity */
+  --color-primary: #2563eb; /* blue-600 */
+  --color-primary-50: #eff6ff; /* blue-50 */
+  --color-primary-100: #dbeafe; /* blue-100 */
+  --color-primary-200: #bfdbfe; /* blue-200 */
+  --color-primary-300: #93c5fd; /* blue-300 */
+  --color-primary-400: #60a5fa; /* blue-400 */
+  --color-primary-500: #3b82f6; /* blue-500 */
+  --color-primary-600: #2563eb; /* blue-600 */
+  --color-primary-700: #1d4ed8; /* blue-700 */
+  --color-primary-800: #1e40af; /* blue-800 */
+  --color-primary-900: #1e3a8a; /* blue-900 */
+
+  /* Secondary Colors - Patient reassurance and health positivity */
+  --color-secondary: #16a34a; /* green-600 */
+  --color-secondary-50: #f0fdf4; /* green-50 */
+  --color-secondary-100: #dcfce7; /* green-100 */
+  --color-secondary-200: #bbf7d0; /* green-200 */
+  --color-secondary-300: #86efac; /* green-300 */
+  --color-secondary-400: #4ade80; /* green-400 */
+  --color-secondary-500: #22c55e; /* green-500 */
+  --color-secondary-600: #16a34a; /* green-600 */
+  --color-secondary-700: #15803d; /* green-700 */
+  --color-secondary-800: #166534; /* green-800 */
+  --color-secondary-900: #14532d; /* green-900 */
+
+  /* Accent Colors - Pharmacy activity and fulfillment energy */
+  --color-accent: #ea580c; /* orange-600 */
+  --color-accent-50: #fff7ed; /* orange-50 */
+  --color-accent-100: #ffedd5; /* orange-100 */
+  --color-accent-200: #fed7aa; /* orange-200 */
+  --color-accent-300: #fdba74; /* orange-300 */
+  --color-accent-400: #fb923c; /* orange-400 */
+  --color-accent-500: #f97316; /* orange-500 */
+  --color-accent-600: #ea580c; /* orange-600 */
+  --color-accent-700: #c2410c; /* orange-700 */
+  --color-accent-800: #9a3412; /* orange-800 */
+  --color-accent-900: #7c2d12; /* orange-900 */
+
+  /* Background Colors */
+  --color-background: #f8fafc; /* slate-50 */
+  --color-surface: #ffffff; /* white */
+
+  /* Text Colors */
+  --color-text-primary: #1e293b; /* slate-800 */
+  --color-text-secondary: #64748b; /* slate-500 */
+
+  /* Status Colors */
+  --color-success: #059669; /* emerald-600 */
+  --color-success-50: #ecfdf5; /* emerald-50 */
+  --color-success-100: #d1fae5; /* emerald-100 */
+  --color-success-500: #10b981; /* emerald-500 */
+  --color-success-600: #059669; /* emerald-600 */
+  --color-success-700: #047857; /* emerald-700 */
+
+  --color-warning: #d97706; /* amber-600 */
+  --color-warning-50: #fffbeb; /* amber-50 */
+  --color-warning-100: #fef3c7; /* amber-100 */
+  --color-warning-500: #f59e0b; /* amber-500 */
+  --color-warning-600: #d97706; /* amber-600 */
+  --color-warning-700: #b45309; /* amber-700 */
+
+  --color-error: #dc2626; /* red-600 */
+  --color-error-50: #fef2f2; /* red-50 */
+  --color-error-100: #fee2e2; /* red-100 */
+  --color-error-500: #ef4444; /* red-500 */
+  --color-error-600: #dc2626; /* red-600 */
+  --color-error-700: #b91c1c; /* red-700 */
+
+  /* Neutral Colors */
+  --color-gray-50: #f8fafc; /* slate-50 */
+  --color-gray-100: #f1f5f9; /* slate-100 */
+  --color-gray-200: #e2e8f0; /* slate-200 */
+  --color-gray-300: #cbd5e1; /* slate-300 */
+  --color-gray-400: #94a3b8; /* slate-400 */
+  --color-gray-500: #64748b; /* slate-500 */
+  --color-gray-600: #475569; /* slate-600 */
+  --color-gray-700: #334155; /* slate-700 */
+  --color-gray-800: #1e293b; /* slate-800 */
+  --color-gray-900: #0f172a; /* slate-900 */
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-primary-700 focus:ring-2 focus:ring-primary-200 focus:outline-none;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-secondary-700 focus:ring-2 focus:ring-secondary-200 focus:outline-none;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-accent-700 focus:ring-2 focus:ring-accent-200 focus:outline-none;
+  }
+
+  .card {
+    @apply bg-surface rounded-lg shadow-sm border border-gray-200 p-6 transition-all duration-300 ease-out;
+  }
+
+  .card-hover {
+    @apply hover:shadow-md hover:border-gray-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-200 focus:border-primary-500 focus:outline-none transition-all duration-300 ease-out;
+  }
+
+  .medical-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .medical-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .transition-medical {
+    transition: all 300ms ease-out;
+  }
+}
